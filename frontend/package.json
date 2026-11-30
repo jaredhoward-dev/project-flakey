@@ -21,9 +21,9 @@
 		"@iconify-json/material-symbols": "1.2.101",
 		"@playwright/test": "1.65.1",
 		"@sveltejs/adapter-static": "4.0.1",
-		"@sveltejs/kit": "3.4.0",
-		"@sveltejs/vite-plugin-svelte": "7.3.1",
-		"@types/node": "26.6.6",
+		"@sveltejs/kit": "3.4.1",
+		"@sveltejs/vite-plugin-svelte": "7.3.2",
+		"@types/node": "26.6.11",
 		"@vitest/ui": "4.1.10",
 		"mdsvex": "^0.12.8",
 		"normalize.css": "8.0.1",
@@ -36,7 +36,7 @@
 	},
 	"type": "module",
 	"dependencies": {
-		"isomorphic-dompurify": "^4.8.0"
+		"isomorphic-dompurify": "^4.9.0"
 	},
 	"imports": {
 		"#lib": "./src/lib/index.js",
