@@ -1,6 +1,5 @@
 import adapter from "@sveltejs/adapter-static";
 import { vitePreprocess } from "@sveltejs/vite-plugin-svelte";
-import { mdsvex } from 'mdsvex';
 
 // SvelteKit 3 no longer reads svelte.config.js: options are passed to the
 // sveltekit() plugin in vite.config.ts, which calls this. It stays a separate
@@ -66,7 +65,7 @@ function defineConfig() {
 		},
 		// Consult https://svelte.dev/docs/kit/integrations#preprocessors
 		// for more information about preprocessors
-		preprocess: [vitePreprocess(), mdsvex({ extensions: ['.md'] })],
+		preprocess: [vitePreprocess()],
 
 		// See https://svelte.dev/docs/kit/adapters for more information about adapters.
 		adapter: adapter({
