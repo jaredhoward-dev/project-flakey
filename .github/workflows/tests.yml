@@ -132,6 +132,33 @@ jobs:
           print("OK: lockfile sync fails loudly when it cannot do its job")
           EOF
 
+      - name: Assert both copies of the pnpm settings agree
+        # pnpm 9 reads package.json and .npmrc; pnpm 11+ (Dependabot) reads
+        # only pnpm-workspace.yaml. An override added to one copy alone is
+        # silently dropped by the other's lockfile.
+        run: |
+          python3 - <<'EOF'
+          import json, re, sys, yaml
+
+          pkg = json.load(open("package.json")).get("pnpm", {}).get("overrides", {})
+          ws = yaml.safe_load(open("pnpm-workspace.yaml")) or {}
+          rc = re.search(r"^auto-install-peers\s*=\s*(\w+)", open(".npmrc").read(), re.M)
+
+          errs = []
+          other = ws.get("overrides") or {}
+          for k in sorted(set(pkg) | set(other)):
+              if pkg.get(k) != other.get(k):
+                  errs.append(f"override {k}: package.json has {pkg.get(k)!r}, pnpm-workspace.yaml has {other.get(k)!r}")
+          if rc is None or ws.get("autoInstallPeers") is not (rc.group(1) == "true"):
+              errs.append("auto-install-peers in .npmrc and autoInstallPeers in pnpm-workspace.yaml differ or are missing")
+
+          for e in errs:
+              print(f"::error::{e}")
+          if errs:
+              sys.exit(1)
+          print(f"OK: {len(pkg)} overrides and autoInstallPeers agree")
+          EOF
+
       - name: Assert no pnpm workspace member carries its own lockfile
         # The root pnpm-lock.yaml is authoritative for every packages/*
         # member, and backend/ is npm (package-lock.json). A second lockfile
