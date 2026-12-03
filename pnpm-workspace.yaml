@@ -1,2 +1,28 @@
 packages:
   - "packages/*"
+
+# pnpm 11 and later (Dependabot runs one) read settings only from this file:
+# they ignore package.json's "pnpm" field and non-auth keys in .npmrc, and
+# wrote lockfiles with no overrides that every frozen install then rejected.
+# pnpm 9 (tests.yml) reads only those two places. So both settings live here
+# AND there until every workflow is off pnpm 9; the "Repo consistency" job in
+# tests.yml fails if the copies differ.
+autoInstallPeers: false
+
+overrides:
+  "fast-uri": ">=3.1.2"
+  "hono": ">=4.13.5"
+  "ip-address": ">=10.1.1"
+  "serialize-javascript": ">=7.0.5"
+  "uuid": ">=13.0.1"
+  "diff": ">=8.0.3"
+  "systeminformation": ">=5.31.6"
+  "brace-expansion": ">=5.0.6"
+  "qs": ">=6.16.0"
+  "tmp": ">=0.2.6"
+  "ws": ">=8.21.0"
+  "form-data": ">=4.0.6"
+  "js-yaml": ">=4.2.0"
+  "undici": ">=7.28.0"
+  "esbuild": ">=0.28.1"
+  "@babel/core": ">=7.29.6 <8.0.0"
