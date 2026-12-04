@@ -449,7 +449,7 @@ Repo-wide docs live in `docs/`. Package- and backend-specific docs live alongsid
 - [Run locally](docs/run-locally.md)
 - [Architecture](docs/architecture.md)
 - [Roadmap](docs/roadmap.md)
-- [Overview](docs/overview.md) · [Competitor comparison](docs/competitors.md)
+- [Overview](docs/overview.md) (the competitor comparison is kept in the private companion repo)
 - [AWS deployment](infra/README.md)
 
 **Backend:**
