@@ -47,7 +47,7 @@
     "upload": "cd packages/flakey-cli && node dist/index.js"
   },
   "devDependencies": {
-    "concurrently": "^10.0.7"
+    "concurrently": "^10.1.0"
   },
   "pnpm": {
     "overrides": {
