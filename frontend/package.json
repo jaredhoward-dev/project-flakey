@@ -18,12 +18,12 @@
 		"test:e2e:verify": "playwright test --config=tests-e2e/verify-required/playwright.verify.config.ts"
 	},
 	"devDependencies": {
-		"@iconify-json/material-symbols": "1.2.101",
-		"@playwright/test": "1.65.2",
+		"@iconify-json/material-symbols": "1.2.102",
+		"@playwright/test": "1.66.0",
 		"@sveltejs/adapter-static": "4.0.1",
-		"@sveltejs/kit": "3.4.1",
+		"@sveltejs/kit": "3.5.2",
 		"@sveltejs/vite-plugin-svelte": "7.3.3",
-		"@types/node": "26.6.11",
+		"@types/node": "26.6.12",
 		"@vitest/ui": "4.1.10",
 		"mdsvex": "^1.1.0",
 		"normalize.css": "8.0.1",
@@ -36,7 +36,7 @@
 	},
 	"type": "module",
 	"dependencies": {
-		"isomorphic-dompurify": "^4.9.0"
+		"isomorphic-dompurify": "^4.10.0"
 	},
 	"imports": {
 		"#lib": "./src/lib/index.js",
