@@ -7,7 +7,7 @@ SvelteKit + Svelte 5 dashboard. Package name is `better-testing` (legacy — not
 - `pnpm dev` — vite dev server on **port 7778**
 - `pnpm build` — production build
 - `pnpm preview` — preview the built app on port 8888
-- `pnpm check` — `svelte-kit sync` + `svelte-check` (type check). Run this before claiming a task done.
+- `pnpm check` — `svelte-kit sync` + `svelte-check` (type check). Run this before claiming a task done. TypeScript 7 only checks `.svelte` files through the `contentMappers` entry in `tsconfig.json` (`@sveltejs/ts-content-mapper`), so keep both. In this mode route files are not typed implicitly: annotate `load` and other special exports in `+page.ts` / `+layout.ts` (e.g. `export const load: PageLoad = …` from `./$types`).
 
 ## Conventions
 
