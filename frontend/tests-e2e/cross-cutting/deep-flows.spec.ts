@@ -323,6 +323,10 @@ test.describe("deep cross-page flows", () => {
     // (requiredRemaining is 0 → enabled). This catches a regression
     // where an empty checklist would crash the readiness panel.
     await page.goto("/releases");
+    // The list shows 50 cards per page and each tenant has 55+ releases at
+    // random seeded target dates, so v2.5.0 can sort onto page 2. Search for
+    // it so the card is always rendered (as findCard in releases.spec.ts).
+    await page.getByPlaceholder("Search version or name…").fill("v2.5.0");
     const v250 = page.locator(".release-card", {
       has: page.locator(".version", { hasText: "v2.5.0" }),
     }).first();

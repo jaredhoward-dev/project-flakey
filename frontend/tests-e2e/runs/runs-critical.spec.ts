@@ -240,4 +240,44 @@ test.describe("/runs/<id> — failed-test drill-down + ?test deep link", () => {
     await expect(dialogAfter.locator(".badge.failed")).toHaveText("FAILED");
     expect(Number(new URL(page.url()).searchParams.get("test"))).toBe(testId);
   });
+
+  test("leaving for another page while the run is still loading lands on that page", async ({
+    page,
+  }) => {
+    // Regression: when a failed run finishes loading, the route writes
+    // ?status=failed into the URL. That write is a shallow navigation, and it
+    // used to cancel the one the user had just started, pinning them to the
+    // run. Hold both the run's API response and the target page's module so
+    // the write always lands mid-navigation instead of by luck of timing.
+    const { runId } = await findFailingTest(page);
+
+    let releaseRun!: () => void;
+    const runHeld = new Promise<void>((resolve) => { releaseRun = resolve; });
+    await page.route(`${API}/runs/${runId}`, async (route) => {
+      await runHeld;
+      await route.continue();
+    });
+    let releaseTarget!: () => void;
+    const targetHeld = new Promise<void>((resolve) => { releaseTarget = resolve; });
+    const targetModule = /\/slowest\/\+page\.svelte/;
+    await page.route(targetModule, async (route) => {
+      await targetHeld;
+      await route.continue();
+    });
+
+    await page.goto(`/runs/${runId}`);
+    await expect(page.locator(".page .status-msg")).toHaveText("Loading...");
+
+    const targetRequested = page.waitForRequest(targetModule);
+    await page.locator(".nav-item", { hasText: "Slowest" }).click();
+    await targetRequested;
+
+    // The run finishes loading while the navigation is still in flight…
+    releaseRun();
+    await expect(page.locator(".spec-section").first()).toBeVisible();
+    // …and the user still ends up where they clicked.
+    releaseTarget();
+    await expect(page).toHaveURL(/\/slowest(\?|$)/);
+    await expect(page.locator('.page[data-ready="true"]')).toBeVisible();
+  });
 });

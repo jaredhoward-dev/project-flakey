@@ -203,6 +203,11 @@
     replaceUrl(url);
   }
 
+  // Set on destroy so the load below stops once the user has left: a late
+  // response must not write this run's filter into the next page's URL or
+  // open a live stream nobody will close.
+  let destroyed = false;
+
   onMount(async () => {
     const id = Number(page.params.id);
 
@@ -218,6 +223,7 @@
 
     try {
       run = await fetchRun(id);
+      if (destroyed) return;
       if (run) {
         // Feature 1: auto-filter to failed (only when the user hasn't
         // explicitly chosen a filter via the URL — `?status=all` is a
@@ -243,6 +249,7 @@
         const runAge = Date.now() - new Date(run.created_at).getTime();
         if (runAge < 30 * 60 * 1000) {
           await loadLiveHistory(id);
+          if (destroyed) return;
           // A run with finished_at set is complete — this is the backend's
           // authoritative "not active" signal (activeRunIdsForOrg in
           // backend/src/routes/live.ts uses exactly `finished_at IS NULL`,
@@ -274,6 +281,7 @@
   });
 
   onDestroy(() => {
+    destroyed = true;
     eventSource?.close();
     stopLivePoll();
     cancelStatRefresh();
